@@ -1,17 +1,4 @@
-import { NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_KEY!)
-
-export async function POST(request: Request) {
-  const { email, name } = await request.json()
-
-  const { error } = await supabase.from('subscribers').insert([{ email, name }])
-  
-  if (error) {
-    console.error("Supabase Error:", error)
-    return NextResponse.json({ error: 'Failed to subscribe' }, { status: 400 })
-  }
-  
-  return NextResponse.json({ message: 'Welcome to Awy\'s Corner' }, { status: 200 })
-}
+import {NextResponse} from 'next/server'
+import {createClient} from '@supabase/supabase-js'
+const supabase=createClient(process.env.SUPABASE_URL!,process.env.SUPABASE_KEY!,{auth:{persistSession:false}})
+export async function POST(request:Request){try{const {email,name}=await request.json();const cleanEmail=String(email||'').trim().toLowerCase();const cleanName=String(name||'').trim().slice(0,80);if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)||cleanEmail.length>254)return NextResponse.json({error:'Please enter a valid email address.'},{status:400});const {error}=await supabase.from('subscribers').upsert({email:cleanEmail,name:cleanName||null,unsubscribed_at:null},{onConflict:'email'});if(error){console.error('Subscriber insert failed:',error.message);return NextResponse.json({error:'We could not save your subscription. Please try again later.'},{status:500})}return NextResponse.json({message:'Welcome to Awy’s Corner. Your inbox has a little more to look forward to.'})}catch{return NextResponse.json({error:'Please check your details and try again.'},{status:400})}}

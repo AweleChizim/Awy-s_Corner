@@ -1,81 +1,8 @@
 'use client'
-import { useState } from 'react'
-
-export default function Subscribe() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setStatus('loading')
-
-    const res = await fetch('/api/subscribe', {
-      method: 'POST',
-      body: JSON.stringify({ name, email }),
-      headers: { 'Content-Type': 'application/json' }
-    })
-
-    if (res.ok) {
-      setStatus('success')
-    } else {
-      setStatus('error')
-    }
-  }
-
-  return (
-    <div className="max-w-md mx-auto mt-1 relative">
-      <h1 className="font-tanpearl text-4xl text-center mb-12 text-awy-espresso">
-        Subscribe to<br/>Awy's Corner
-      </h1>
-
-      <form onSubmit={handleSubscribe} className="space-y-6">
-        <div>
-          <label className="block font-tanpearl text-xl mb-2 text-awy-espresso">Username:</label>
-          <input 
-            type="text" 
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="w-full bg-gray-200/50 rounded-2xl py-3 px-6 text-lg focus:outline-none"
-          />
-        </div>
-        <div>
-          <label className="block font-tanpearl text-xl mb-2 text-awy-espresso">Email:</label>
-          <input 
-            type="email" 
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-gray-200/50 rounded-2xl py-3 px-6 text-lg focus:outline-none"
-          />
-        </div>
-        
-        <div className="text-center pt-8">
-          <button 
-            type="submit" 
-            className="bg-awy-espresso text-awy-light font-tanpearl text-2xl py-3 px-12 rounded-full hover:bg-opacity-90 transition-all"
-          >
-            {status === 'loading' ? 'Subscribing...' : 'subscribe'}
-          </button>
-        </div>
-      </form>
-
-      {/* Success/Error Overlays */}
-      {status === 'success' && (
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] bg-awy-espresso p-12 text-center shadow-2xl">
-          <h2 className="font-tanpearl text-4xl text-awy-light mb-2">Welcome to Awy's<br/>Corner</h2>
-          <p className="font-tanpearl text-xl text-awy-light">Thank you for subscribing</p>
-          <button onClick={() => setStatus('idle')} className="mt-8 text-awy-light underline">Close</button>
-        </div>
-      )}
-
-      {status === 'error' && (
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] bg-awy-espresso p-12 text-center shadow-2xl">
-          <h2 className="font-tanpearl text-4xl text-awy-light">Oops! You've<br/>subscribed with this<br/>email before.</h2>
-          <button onClick={() => setStatus('idle')} className="mt-8 text-awy-light underline">Close</button>
-        </div>
-      )}
-    </div>
-  )
+import {useState} from 'react'
+export default function Subscribe(){
+ const [name,setName]=useState('');const [email,setEmail]=useState('');const [status,setStatus]=useState<'idle'|'loading'|'success'|'error'>('idle');const [message,setMessage]=useState('')
+ async function submit(e:React.FormEvent){e.preventDefault();setStatus('loading');setMessage('');try{const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email})});const data=await r.json();if(!r.ok)throw new Error(data.error||'We could not complete your subscription.');setStatus('success');setMessage(data.message||'You are on the list.');}catch(err){setStatus('error');setMessage(err instanceof Error?err.message:'Something went wrong. Please try again.')}}
+ return <section className="site-shell flex min-h-[70vh] items-center justify-center py-16"><div className="paper-card w-full max-w-xl rounded-3xl p-7 sm:p-12"><div className="text-center"><p className="eyebrow">Letters from Awy</p><h1 className="display-title mt-4 text-5xl sm:text-6xl">A note, now<br/>and then.</h1><p className="mx-auto mt-5 max-w-sm leading-7 text-awy-espresso/70">A new piece of writing, delivered gently to your inbox. No spam, no noise. Just words worth sharing.</p></div>
+ {status==='success'?<div className="mt-9 rounded-2xl bg-awy-sand/60 p-7 text-center"><p className="font-tanpearl text-2xl">You're on the list ✨</p><p className="mt-2 text-sm">{message}</p></div>:<form onSubmit={submit} className="mt-9 space-y-5"><label className="block"><span className="eyebrow mb-2 block">Your name</span><input className="field" value={name} onChange={e=>setName(e.target.value)} placeholder="What should I call you?" maxLength={80}/></label><label className="block"><span className="eyebrow mb-2 block">Email address</span><input className="field" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" maxLength={254}/></label><button disabled={status==='loading'} className="btn-primary w-full disabled:opacity-60">{status==='loading'?'Saving your place…':'Subscribe to the letters ↗'}</button>{status==='error'&&<p role="alert" className="text-center text-sm text-red-800">{message}</p>}<p className="text-center text-xs leading-5 text-awy-espresso/55">By subscribing, you agree to receive new-publication emails. You can unsubscribe at any time.</p></form>}</div></section>
 }

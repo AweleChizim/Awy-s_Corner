@@ -12,6 +12,13 @@ export const postType = defineType({
       type: 'string',
     }),
     defineField({
+      name: 'excerpt',
+      title: 'Short introduction',
+      type: 'text',
+      rows: 3,
+      description: 'A short preview shown on the article cards and email notifications.',
+    }),
+    defineField({
       name: 'slug',
       type: 'slug',
       options: {
