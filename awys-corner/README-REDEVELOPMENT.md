@@ -1,6 +1,6 @@
 # Awy's Corner 2.0 — redevelopment notes
 
-This update keeps the existing Next.js 16 / React 19 / Sanity / Supabase / Resend stack and preserves the supplied logo, `TheSeasons.ttf`, `TanPearl.ttf`, and grain texture.
+This update keeps the existing Next.js 16 / React 19 / Sanity / Supabase  stack and preserves the supplied logo, `TheSeasons.ttf`, `TanPearl.ttf`, and grain texture.
 
 ## What's included
 
