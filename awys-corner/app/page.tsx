@@ -46,9 +46,9 @@ export default async function Home() {
           <div className="absolute -right-3 -top-3 h-full w-full rotate-3 rounded-[230px_230px_18px_18px] border border-awy-caramel/40" />
           <div className="relative overflow-hidden rounded-[230px_230px_18px_18px] bg-awy-sand p-3 shadow-[0_28px_70px_rgba(53,37,29,.12)]">
             <img
-                src="/profile.jpg"
-                alt="Awele"
-                className="h-[420px] w-full rounded-[220px_220px_12px_12px] object-cover object-center sm:h-[510px]"
+              src="/grain.jpg"
+              alt="Soft, warm paper texture"
+              className="h-[420px] w-full rounded-[220px_220px_12px_12px] object-cover opacity-80 sm:h-[510px]"
             />
             <div className="absolute inset-x-8 bottom-8 rounded-xl bg-awy-light/90 px-6 py-5 text-center backdrop-blur">
               <p className="eyebrow">A note from Awele</p>
