@@ -59,6 +59,9 @@ export async function POST(request: Request) {
   const { error: dedupeError } = await db
     .from('publication_notifications')
     .insert({ post_id: postId })
+    if (dedupeError) {
+      console.error('Publication notification registration failed:', dedupeError)
+    }
 
   if (dedupeError) {
     if (dedupeError.code === '23505') {
