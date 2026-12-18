@@ -144,7 +144,7 @@ export async function POST(request: Request) {
             <p>${intro}</p>
             <p>
               <a href="${articleUrl}" style="display:inline-block;background:#35251d;color:#f5efe6;padding:13px 22px;border-radius:30px;text-decoration:none">
-                Read the new writing
+                Read it here ↗
               </a>
             </p>
             <p style="font-size:12px;color:#806b5a">

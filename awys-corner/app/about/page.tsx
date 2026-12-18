@@ -24,13 +24,10 @@ export default function About() {
           <p>
             I designed this website to share my work and create a space for me
             to put my thoughts on pages. I really hope these writings make you{' '}
-            <em>FEEL</em>.
+            <em>feel</em> something.
           </p>
           <p>
             Welcome to Awy's Corner! Here's to words we can't speak.
-          </p>
-          <p className="font-tanpearl text-2xl text-awy-mocha">
-            Honest. Gentle. Real.
           </p>
           <p>
             If you like my work and would love to see more of it, feel free to

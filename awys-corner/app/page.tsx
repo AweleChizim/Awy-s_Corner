@@ -21,7 +21,7 @@ export default async function Home() {
       <section className="site-shell grid min-h-[570px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div className="max-w-xl">
           <p className="eyebrow mb-7">
-            A quiet corner on the internet · Est. with love
+            A quiet corner on the internet · Built with love
           </p>
           <h1 className="display-title text-6xl sm:text-7xl lg:text-[5.7rem]">
             Words we <em className="font-seasons font-normal">cannot</em> speak.
@@ -37,9 +37,6 @@ export default async function Home() {
               Meet Awele
             </Link>
           </div>
-          <p className="mt-12 font-tanpearl text-xl text-awy-mocha">
-            Honest. Gentle. Real.
-          </p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[510px]">
